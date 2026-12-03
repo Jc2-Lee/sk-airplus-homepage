@@ -166,7 +166,9 @@
       document.querySelector('.hero').dataset.mood = button.dataset.scene;
       setLines(document.querySelector('#hero-title'), scene.title);
       setLines(document.querySelector('#hero-copy'), scene.copy);
-      document.querySelector('#hero-eyebrow').textContent = scene.eyebrow;
+      if (window.airplusReplay) window.airplusReplay(document.querySelector('#hero-copy'));
+      if (window.airplusType) window.airplusType(document.querySelector('#hero-eyebrow'), scene.eyebrow);
+      else document.querySelector('#hero-eyebrow').textContent = scene.eyebrow;
       const link = document.querySelector('#hero-link');
       link.href = scene.link;
       const arrow = link.querySelector('span');

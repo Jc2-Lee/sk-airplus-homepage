@@ -6,7 +6,11 @@
   /* 히어로 제목을 줄 단위 마스크로 감싼다(home.js 의 장면 전환도 이 함수를 쓴다) */
   window.airplusSetLines = function (el, lines) {
     el.setAttribute('aria-label', lines.join(' '));
-    el.innerHTML = lines.map((t, i) => `<span class="hl" aria-hidden="true" style="--l:${i}"><span>${t}</span></span>`).join('');
+    // 텍스트 모션: 글자 단위(Split Letters + Blur Reveal). 단어는 묶어서 줄바꿈이 어색하지 않게.
+    let c = 0;
+    const chars = t => t.split(/(\s+)/).map(w => !w ? '' : /^\s+$/.test(w) ? ' '
+      : '<span class="tm-w">' + [...w].map(ch => `<span class="tm-ch" style="--c:${c++}">${ch}</span>`).join('') + '</span>').join('');
+    el.innerHTML = lines.map((t, i) => { c = 0; return `<span class="hl tm-hero" aria-hidden="true" style="--l:${i}"><span>${chars(t)}</span></span>`; }).join('');
   };
   const title = document.querySelector('#hero-title');
   if (title) window.airplusSetLines(title, title.innerHTML.split(/<br\s*\/?>/i).map(s => s.trim()));

@@ -61,26 +61,7 @@
     }));
   }
 
-  /* ---------- 숫자 카운트업 ---------- */
-  const counters = [...document.querySelectorAll('[data-count]')];
-  if (counters.length) {
-    const cio = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        const el = e.target; cio.unobserve(el);
-        const end = parseFloat(el.dataset.count);
-        if (!motionOK) { el.textContent = el.dataset.count; return; }
-        const t0 = performance.now(), dur = 1400;
-        const step = t => {
-          const p = Math.min(1, (t - t0) / dur), k = 1 - Math.pow(1 - p, 4);
-          el.textContent = Math.round(end * k).toString();
-          if (p < 1) requestAnimationFrame(step); else el.textContent = el.dataset.count;
-        };
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(c => cio.observe(c));
-  }
+  /* 숫자 카운트업은 text-motion.js 로 옮김 */
 
   /* ---------- 스크롤 연동 값(진행률, 패럴랙스, 섹션 진행) ---------- */
   const parallax = [...document.querySelectorAll('.page-hero img, .esg-hero img, [data-parallax]')];
