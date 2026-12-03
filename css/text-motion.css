@@ -1,0 +1,96 @@
+/* SK airplus — 텍스트 모션 (js/text-motion.js 짝)
+   모든 움직임은 .motion-ok(=prefers-reduced-motion 아님) 아래에서만. */
+:root { --tm-ease: cubic-bezier(.16, 1, .3, 1); --tm-accent: linear-gradient(90deg, var(--red, #e6002b), var(--orange, #f47725)); }
+.tm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tm-w { display: inline-block; white-space: nowrap; }
+.tm-ch { display: inline-block; }
+
+/* 1) Typewriter ------------------------------------------------------- */
+.tm-type { display: inline-flex; align-items: center; }
+.tm-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 3px; background: var(--orange, #f47725); animation: tm-caret .9s steps(1) infinite; transition: opacity .4s, width .4s, margin .4s; }
+.tm-type.is-done .tm-caret { opacity: 0; width: 0; margin-left: 0; }
+.motion-ok .hero-content .eyebrow { animation: none; }
+@keyframes tm-caret { 50% { opacity: 0; } }
+
+/* 2) Split Letters + Blur : 히어로 제목 / 서브 h1 -------------------- */
+.hl.tm-hero { overflow: visible; }
+.motion-ok .hl.tm-hero > span { animation: none; }
+.motion-ok .tm-hero .tm-ch {
+  animation: tm-char-in .9s var(--tm-ease) both;
+  animation-delay: calc(320ms + var(--l, 0) * 170ms + var(--c, 0) * 26ms);
+}
+.tm-line { display: block; }
+.motion-ok .tm-chars .tm-ch { opacity: 0; transform: translate3d(0, .45em, 0); filter: blur(8px); }
+.motion-ok .tm-chars.tm-in .tm-ch {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity .7s var(--tm-ease), transform .9s var(--tm-ease), filter .8s var(--tm-ease);
+  transition-delay: calc(var(--l, 0) * 140ms + var(--c, 0) * 38ms);
+}
+@keyframes tm-char-in { from { opacity: 0; transform: translate3d(0, .5em, 0); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* 3) Blur Reveal -------------------------------------------------------- */
+.motion-ok .hero-copy { animation: tm-blur-in 1.2s var(--tm-ease) both .95s; }
+.motion-ok .hero-content .pill-link { animation-delay: 1.25s; }
+.motion-ok .tm-blur { opacity: 0; filter: blur(12px); transform: translate3d(0, 10px, 0); }
+.motion-ok .tm-blur.tm-in { opacity: 1; filter: none; transform: none; transition: opacity 1s var(--tm-ease) .25s, filter 1.1s var(--tm-ease) .25s, transform 1.1s var(--tm-ease) .25s; }
+/* .section-desc 는 data-reveal(페이드업)과 겹치므로 blur 만 더한다 */
+.motion-ok .home .section-desc.tm-blur { opacity: 0; transform: translate3d(0, 36px, 0); }
+.motion-ok .home .section-desc.tm-blur.is-in.tm-in { opacity: 1; transform: none; }
+@keyframes tm-blur-in { from { opacity: 0; filter: blur(12px); letter-spacing: .02em; } to { opacity: 1; filter: none; } }
+
+/* 4) Gradient Sweep : 섹션 제목 마지막 줄 -------------------------- */
+.motion-ok .tm-sweep {
+  background: linear-gradient(100deg, currentColor 0 38%, var(--red, #e6002b) 46%, var(--orange, #f47725) 52%, currentColor 60% 100%);
+  background-size: 300% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.motion-ok .split-ready.is-in .tm-sweep { animation: tm-sweep 1.8s cubic-bezier(.45, 0, .2, 1) 1.05s both; }
+@keyframes tm-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* 5) Underline Draw ----------------------------------------------------- */
+.tm-underline { background: var(--tm-accent) 0 100% / 0% .07em no-repeat; padding-bottom: .14em; }
+.tm-underline.tm-in { background-size: 100% .07em; }
+.motion-ok .tm-underline,
+.motion-ok .split-ready .split-line > .tm-underline { transition: transform 1.1s var(--tm-ease), background-size 1.1s var(--tm-ease); }
+.inline-link.tm-uline { width: fit-content; border-bottom: 0; padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat, var(--tm-accent) 0 100% / 0% 2px no-repeat; }
+.inline-link.tm-uline.tm-in { background-size: 100% 1px, 0% 2px; }
+.inline-link.tm-uline:hover, .inline-link.tm-uline:focus-visible { background-size: 100% 1px, 100% 2px; }
+.motion-ok .inline-link.tm-uline { transition: background-size .9s var(--tm-ease), color .3s; }
+
+/* 6) Marker Highlight -------------------------------------------------- */
+mark.tm-mark, .tm-mark {
+  color: inherit; font-weight: inherit; padding: 0 .08em; margin: 0 -.08em;
+  background: linear-gradient(transparent 58%, rgba(244, 119, 37, .42) 58%, rgba(230, 0, 43, .30) 92%, transparent 92%) 0 0 / 0% 100% no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.step-note b.tm-mark { font-weight: 700; }
+.tm-mark.tm-in { background-size: 100% 100%; }
+.motion-ok .tm-mark { transition: background-size 1s cubic-bezier(.65, 0, .35, 1); }
+
+/* 7) Wave : hover 시 한 번 ------------------------------------------- */
+@media (hover: hover) {
+  .motion-ok .industry-index a:hover .ix-name .tm-ch,
+  .motion-ok .element:hover .el-sym .tm-ch,
+  .motion-ok .element:focus-visible .el-sym .tm-ch { animation: tm-wave .7s ease-in-out both; animation-delay: calc(var(--c, 0) * 45ms); }
+}
+@keyframes tm-wave { 0%, 100% { transform: none; } 35% { transform: translateY(-.22em); } 70% { transform: translateY(.05em); } }
+
+/* 8) 3D Flip : 탭 패널 제목 ---------------------------------------- */
+.motion-ok .tm-flip { transform-origin: 50% 100%; animation: tm-flip .9s var(--tm-ease) both; backface-visibility: hidden; }
+@keyframes tm-flip { from { opacity: 0; transform: perspective(700px) rotateX(-75deg) translateY(.3em); } 60% { opacity: 1; } to { opacity: 1; transform: perspective(700px); } }
+
+/* 9) Word Rotator : 01 그림 단계 캡션 ------------------------------ */
+.air-caption.tm-rotator { display: grid; overflow: hidden; height: 1.6em; line-height: 1.6; }
+.air-caption.tm-rotator span { display: block; grid-area: 1 / 1; transform: translateY(110%); opacity: 0; transition: transform .7s var(--tm-ease), opacity .5s; }
+.air-vis[data-stage="1"] .tm-rotator .cap-1,
+.air-vis[data-stage="2"] .tm-rotator .cap-2,
+.air-vis[data-stage="3"] .tm-rotator .cap-3 { transform: none; opacity: 1; }
+.air-vis[data-stage="2"] .tm-rotator .cap-1,
+.air-vis[data-stage="3"] .tm-rotator .cap-1,
+.air-vis[data-stage="3"] .tm-rotator .cap-2 { transform: translateY(-110%); }
+
+/* 10) Number Counter --------------------------------------------------- */
+.tm-num, [data-count] { font-variant-numeric: tabular-nums; }
+
+/* 섹션 번호 라벨(.section-index span 은 알약 스타일)에 타이핑용 span 이 섞이지 않게 */
+.home .section-index .tm-sr, .home .section-index .tm-type, .home .section-index .tm-type span { border: 0; padding: 0; border-radius: 0; color: inherit; letter-spacing: inherit; }
